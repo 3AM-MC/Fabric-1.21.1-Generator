@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -18,7 +19,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -156,7 +159,31 @@ public abstract class ${name}Fluid extends FlowingFluid {
 			ResourceLocation.parse("${data.textureStill.format("%s:block/%s")}"),
 			ResourceLocation.parse("${data.textureFlowing.format("%s:block/%s")}")
 			<#if data.textureRenderOverlay?has_content>, ResourceLocation.parse("${data.textureRenderOverlay.format("%s:textures/%s")}.png")</#if>
-		));
+		) <#if data.isFluidTinted()>{
+			@Override public int getFluidColor(BlockAndTintGetter world, BlockPos pos, FluidState state) {
+				return (<#if data.tintType == "Grass">
+					world != null && pos != null ? BiomeColors.getAverageGrassColor(world, pos) : -6506636
+				<#elseif data.tintType == "Foliage">
+					world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : -12012264
+				<#elseif data.tintType == "Default foliage">
+					FoliageColor.getDefaultColor()
+				<#elseif data.tintType == "Birch foliage">
+					FoliageColor.getBirchColor()
+				<#elseif data.tintType == "Spruce foliage">
+					FoliageColor.getEvergreenColor()
+				<#elseif data.tintType == "Dry foliage">
+					10710342
+				<#elseif data.tintType == "Water">
+					world != null && pos != null ? BiomeColors.getAverageWaterColor(world, pos) : -13083194
+				<#elseif data.tintType == "Sky">
+					world != null && pos != null ? world.getBiome(pos).value().getSkyColor() : -8214273
+				<#elseif data.tintType == "Fog">
+					world != null && pos != null ? world.getBiome(pos).value().getFogColor() : -4138753
+				<#else>
+					world != null && pos != null ? world.getBiome(pos).value().getWaterFogColor() : -16448205
+				</#if>) | 0xFF000000;
+			}
+		}</#if>);
 		BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), ${JavaModName}Fluids.${REGISTRYNAME}, ${JavaModName}Fluids.FLOWING_${REGISTRYNAME});
 	}
 }

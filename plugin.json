@@ -7,6 +7,6 @@
     "version": "${pluginVersion}",
     "description": "Fabric generator for Minecraft 1.21.1",
     "author": "LitQA, LinLing",
-    "credits": "Thanks Moegirl LinLing for assistance. Based on the official Fabric-Generator-MCreator project."
+    "credits": "Thanks to goldorion for providing reliable and stable fabric plugins for a long time. Special thanks to Lin Ling for her sweet help on this project. Based on the official MCreator project."
   }
 }

@@ -128,7 +128,7 @@ if (profile == 'auto') {
         List<String> officialProbes = [
                 'https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom',
                 'https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.pom',
-                'https://services.gradle.org/distributions/gradle-9.9.2-bin.zip.sha256'
+                'https://services.gradle.org/distributions/gradle-9.9.3-bin.zip.sha256'
         ]
         boolean officialReachable = true
         officialProbes.each { officialUrl ->

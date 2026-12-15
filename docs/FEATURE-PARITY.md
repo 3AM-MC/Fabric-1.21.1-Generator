@@ -153,9 +153,9 @@ newer data driven systems. They are not missing features:
 
 ## Verification
 
-- `tools/check-templates.ps1`: 766 templates parsed, 0 failures.
+- `tools/check-templates.ps1`: 771 templates parsed, 0 failures.
 - YAML validation: 55 definitions loaded, 0 failures.
 - Static checks cover template includes, loader-only APIs, menu calls, particle accessors and generated
   workspace wrapper portability.
-- Generated workspaces target Java 21 and Fabric API 0.116.18. Resource-level behaviour such as models,
+- Generated workspaces target Java 25 and Fabric API 0.116.19. Resource-level behaviour such as models,
   textures and language keys still requires client-side testing.

@@ -8,7 +8,6 @@ package ${package}.init;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -16,13 +15,6 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 @Environment(EnvType.CLIENT) public class ${JavaModName}EntityRenderers {
 
 	public static void clientLoad() {
-		<#assign registeredModels = []>
-		<#list entities as entity>
-			<#if (entity.getModElement().getTypeString() == "livingentity" || entity.getModElement().getTypeString() == "projectile") && entity.isCustomModel() && !registeredModels?seq_contains(entity.entityModel)>
-				<#assign registeredModels = registeredModels + [entity.entityModel]>
-		EntityModelLayerRegistry.registerModelLayer(${package}.client.model.${entity.entityModel}.LAYER_LOCATION, ${package}.client.model.${entity.entityModel}::createBodyLayer);
-			</#if>
-		</#list>
 		<#list entities as entity>
 			<#if entity.getModElement().getTypeString() == "projectile">
 				<#if entity.isCustomModel()>

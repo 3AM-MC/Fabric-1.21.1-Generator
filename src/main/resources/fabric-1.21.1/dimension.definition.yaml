@@ -52,6 +52,9 @@ base_types:
 global_templates:
   - template: elementinits/dimensions.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDimensions.java"
+  - template: dimension/skybox.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/client/@JavaModNameSkyboxRenderer.java"
+    condition: "${dimensions?filter(e -> e.enableCustomSkyboxTextures || e.enableCustomSunMoonTextures)?size != 0}"
 
 # Portals, teleporters, custom sky boxes and client side dimension effects are delivered by the
 # dimension portal batch, the related element fields are hidden until then.

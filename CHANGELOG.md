@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.3-1.1.13.1761-beta
+
+### New Content
+- Custom dimensions can render custom skybox textures and custom sun and moon textures on Fabric.
+- Custom fluids support tint types and custom bucket empty sounds.
+
+### Changes
+- Custom Java model layers used by block entity renderers are registered at client initialization.
+- Generated workspaces use Fabric Loom 1.19-SNAPSHOT, Fabric API 0.116.19+1.21.1 and Java 25.
+- Generated workspaces use Gradle 9.9.3.
+
+### Fixes
+Fixed 1 bug(s).
+- Blocks with render type 4 failed to compile in generated Fabric projects.
+
 ## 2026.3-1.1.11.1751-beta
 
 ### Changes

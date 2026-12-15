@@ -81,7 +81,9 @@ import net.minecraft.world.level.GrassColor;
 		</#if>
 
 		${JavaModName}ArmorRenderers.clientLoad();
+		<#if w.hasJavaModels()>${JavaModName}Models.clientLoad();</#if>
 		<#if types.base_entities?has_content>${JavaModName}EntityRenderers.clientLoad();</#if>
+		<#if w.getGElementsOfType('block')?filter(e -> e.renderType() == 4)?size != 0>${JavaModName}BlockEntityRenderers.clientLoad();</#if>
 		<#if w.getGElementsOfType('fluid')?size != 0>${JavaModName}Fluids.clientLoad();</#if>
 		<#if w.hasVariables()>${JavaModName}Variables.loadClient();</#if>
 		<#if w.hasElementsOfType('particle')>${JavaModName}Particles.clientLoad();</#if>

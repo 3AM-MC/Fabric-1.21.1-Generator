@@ -40,4 +40,4 @@ localizationkeys:
 tags:
   - tag: BLOCKS:minecraft:replaceable
 
-field_exclusions: [hasFog, fogColor, fogStartDistance, fogEndDistance]
+field_exclusions: [hasFog, fogColor, fogStartDistance, fogEndDistance, density, viscosity, temperature, luminosity]

@@ -11,8 +11,9 @@ vanilla equivalent. The plugin contains generator definitions only; it ships no 
 | MCreator | 2026.3 (all stable patch releases) |
 | Minecraft | 1.21.1 |
 | Fabric Loader | 0.20.1 |
-| Fabric API | 0.116.18+1.21.1 |
-| Generated mod bytecode | Java 21 |
+| Fabric API | 0.116.19+1.21.1 |
+| Fabric Loom | 1.19-SNAPSHOT |
+| Generated mod bytecode | Java 25 |
 | Plugin project toolchain | Java 25 |
 
 ## Installation
