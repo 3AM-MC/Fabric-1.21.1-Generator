@@ -1,6 +1,27 @@
 <#-- @formatter:off -->
 <#assign hasStructureFeatureClass = w.getElementsOfType("feature")?filter(e -> e.getMetadata("has_nbt_structure")??)?size != 0>
 
+<#macro makeBiomeSelector biomesList>
+	<#if biomesList?has_content>
+		context -> {
+			<#list biomesList as restrictionBiome>
+				<#if restrictionBiome.getUnmappedValue().startsWith("#")>
+					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(1)?replace('mod:', modid + ':')}")))) return true;
+				<#elseif restrictionBiome.getUnmappedValue().startsWith("TAG:")>
+					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(4)?replace('mod:', modid + ':')}")))) return true;
+				<#elseif restrictionBiome.getUnmappedValue().startsWith("CUSTOM:")>
+					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${w.getWorkspace().getModElementByName(restrictionBiome.getUnmappedValue()?substring(7)).getRegistryName()}")))) return true;
+				<#else>
+					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.parse("${generator.map(restrictionBiome.getUnmappedValue(), "biomes")}")))) return true;
+				</#if>
+			</#list>
+			return false;
+		}
+	<#else>
+		BiomeSelectors.all()
+	</#if>
+</#macro>
+
 package ${package}.init;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -26,9 +47,20 @@ import java.util.function.Predicate;
 public class ${JavaModName}Features {
 
 	public static void load() {
-		<#list w.getGElementsOfType("feature") as feature>
-			register("${feature.getModElement().getRegistryName()}", new ${feature.getModElement().getName()}Feature()<#if feature.hasPlacedFeature()>,
-				${feature.getModElement().getName()}Feature.GENERATE_BIOMES, GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case}</#if>);
+		<#list w.getElementsOfType("feature") as featureElement>
+			<#assign feature = featureElement.getGeneratableElement()>
+			<#if featureElement.getMetadata("has_nbt_structure")??>
+				<#if feature.hasPlacedFeature() || true>
+					BiomeModifications.addFeature(
+						<@makeBiomeSelector feature.restrictionBiomes/>,
+						GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case},
+						ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${featureElement.getRegistryName()}"))
+					);
+				</#if>
+			<#else>
+				register("${featureElement.getRegistryName()}", new ${featureElement.getName()}Feature()<#if feature.hasPlacedFeature()>,
+					${featureElement.getName()}Feature.GENERATE_BIOMES, GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case}</#if>);
+			</#if>
 		</#list>
 
 		<#list w.getGElementsOfType('plant')?filter(e -> e.generateFeature) as feature>
@@ -38,30 +70,12 @@ public class ${JavaModName}Features {
 
 		<#list w.getGElementsOfType('block')?filter(e -> e.generateFeature) as feature>
 			BiomeModifications.addFeature(
-				<#if feature.restrictionBiomes?has_content>
-					context -> {
-						<#list feature.restrictionBiomes as restrictionBiome>
-							<#if restrictionBiome.getUnmappedValue().startsWith("#")>
-	if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(1)?replace('mod:', modid + ':')}")))) return true;
-<#elseif restrictionBiome.getUnmappedValue().startsWith("TAG:")>
-	if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(4)?replace('mod:', modid + ':')}")))) return true;
-<#elseif restrictionBiome.getUnmappedValue().startsWith("CUSTOM:")>
-	if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${w.getWorkspace().getModElementByName(restrictionBiome.getUnmappedValue()?substring(7)).getRegistryName()}")))) return true;
-<#else>
-	if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.parse("${generator.map(restrictionBiome.getUnmappedValue(), "biomes")}")))) return true;
-</#if>
-
-						</#list>
-						return false;
-					}
-				<#else>
-					BiomeSelectors.all()
-				</#if>,
-
+				<@makeBiomeSelector feature.restrictionBiomes/>,
 				GenerationStep.Decoration.UNDERGROUND_ORES,
 				ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${feature.getModElement().getRegistryName()}"))
 			);
 		</#list>
+
 		<#if hasStructureFeatureClass>
 			register("structure_feature", new StructureFeature(StructureFeatureConfiguration.CODEC));
 		</#if>
