@@ -17,7 +17,7 @@ public class ${name}BrewingRecipe {
 					<#if data.brewingReturnStack?starts_with("POTION:CUSTOM:")>BuiltInRegistries.POTION.wrapAsHolder(${generator.map(data.brewingReturnStack?replace("POTION:",""), "potions")})<#else>${generator.map(data.brewingReturnStack?replace("POTION:",""), "potions")}</#if>);
 		});
 		<#else>
-		// Brewing recipes that transform arbitrary items are not supported on 1.21.1, see MIGRATION-REPORT.md
+		// Brewing recipes that transform arbitrary items are not supported on 1.21.1
 		</#if>
 	}
 }

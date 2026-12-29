@@ -24,7 +24,7 @@ public class ${name}MobEffect extends <#if data.isInstant>Instantenous</#if>MobE
 	}
 	</#if>
 
-	<#-- Honey based cures are a NeoForge extension and are not available on Fabric, see MIGRATION-REPORT.md -->
+	<#-- Honey based cures are a NeoForge extension and are not available on Fabric -->
 
 	<#if hasProcedure(data.onStarted)>
 		<#if data.isInstant>
@@ -106,7 +106,7 @@ public class ${name}MobEffect extends <#if data.isInstant>Instantenous</#if>MobE
 		}
 	</#if>
 
-	<#-- Custom effect renderer visibility is a NeoForge extension, vanilla renders the effect icon from its data asset, see MIGRATION-REPORT.md -->
+	<#-- Custom effect renderer visibility is a NeoForge extension, vanilla renders the effect icon from its data asset -->
 }
 </@javacompress>
 <#-- @formatter:on -->

@@ -70,4 +70,4 @@ Baseline: the 65 triggers of `neoforge-1.21.1`. Tiers: **1 No mixin, trivial**, 
 | 64 | `block_multiplace` | BlockEvent.EntityMultiPlaceEvent | No template | 4 | Unsupported | Multi-block placement has no stable Fabric hook. |
 | 65 | `village_siege` | VillageSiegeEvent | No stable hook | 4 | Unsupported | The village siege AI state machine has no stable injection point. |
 
-Counts: 62 of 65 triggers are generated; 3 are explicitly unsupported. The unsupported triggers have no template, so procedures using them are not generated and will not compile. Each approximation is also recorded in `MIGRATION-REPORT.md`.
+Counts: 62 of 65 triggers are generated; 3 are explicitly unsupported. The unsupported triggers have no template, so procedures using them are not generated and will not compile.

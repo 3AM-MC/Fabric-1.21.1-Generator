@@ -17,7 +17,7 @@ public class ${JavaModName}ItemExtensions {
 
 		<#list itemextensions?filter(e -> e.enableFuel) as extension>
 		<#if hasProcedure(extension.fuelSuccessCondition) || hasProcedure(extension.fuelPower)>
-		<#-- Condition or procedure based fuel values are not supported by Fabric's FuelRegistry, see MIGRATION-REPORT.md -->
+		<#-- Condition or procedure based fuel values are not supported by Fabric's FuelRegistry -->
 		<#else>
 		FuelRegistry.INSTANCE.add(${mappedMCItemToItem(extension.item)}, ${extension.fuelPower.getFixedValue()});
 		</#if>

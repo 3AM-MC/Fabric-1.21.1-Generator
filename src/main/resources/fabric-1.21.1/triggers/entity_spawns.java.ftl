@@ -1,6 +1,6 @@
 <#include "procedures.java.ftl">
 /* Fabric 1.21.1 approximation: entity spawns is derived from the entity load event, because server side
-   spawn reasons are not exposed through a Fabric event. See MIGRATION-REPORT.md. */
+   spawn reasons are not exposed through a Fabric event. */
 public class ${name}Procedure {
 
 	static {

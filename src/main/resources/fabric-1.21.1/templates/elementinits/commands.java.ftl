@@ -14,7 +14,7 @@ public class ${JavaModName}Commands {
 		CommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext, environment) -> {
 		<#list commands as command>
 			<#if command.type == "CLIENTSIDE">
-			// Client side commands are registered on the integrated server dispatcher on Fabric, see MIGRATION-REPORT.md
+			// Client side commands are registered on the integrated server dispatcher on Fabric
 			if (environment.includeIntegrated)
 				${command.getModElement().getName()}Command.register(dispatcher, commandBuildContext, environment);
 			<#elseif command.type == "MULTIPLAYER_ONLY">

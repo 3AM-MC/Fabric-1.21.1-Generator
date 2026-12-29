@@ -4,7 +4,7 @@ package ${package}.item.inventory;
 /*
  * Fabric 1.21.1 limitation: item based inventories need the loader item handler API, which is not
  * available on Fabric. The container below keeps its content in memory only, so items with an
- * inventory do not persist their inventory. See MIGRATION-REPORT.md.
+ * inventory do not persist their inventory.
  */
 public class ${name}InventoryContainer {
 

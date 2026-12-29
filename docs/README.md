@@ -78,6 +78,10 @@ surfaced instead of a silent mirror substitution.
 
 ## License
 
-CC BY-NC 4.0. See `LICENSE`. The generator definitions are based on the official
-[Fabric-Generator-MCreator](https://github.com/FabricMC/fabric-example-mod) project and the MCreator
+This project is licensed under the custom LicenseRef-3AML-1.0 license, which is not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this work or any derivative work in any way.
+
+See the `LICENSE` file at the repository root for the full license text.
+
+The generator definitions are based on the official
+[Fabric-Generator-MCreator](https://github.com/Goldorion/Fabric-Generator-MCreator) project and the MCreator
 2026.3 NeoForge generator.

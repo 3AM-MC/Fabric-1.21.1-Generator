@@ -1,2 +1,2 @@
-/* Fabric 1.21.1 limitation: fluid tanks use a loader specific extension API. See MIGRATION-REPORT.md. */
+/* Fabric 1.21.1 limitation: fluid tanks use a loader specific extension API. */
 0

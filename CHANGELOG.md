@@ -106,8 +106,6 @@ Fixed 3 bug(s).
 
 ### Changes
 - Fabric API 0.116.18+1.21.1 and Gradle 9.9.2 for the generated workspace.
-- Build and verification scripts resolve MCreator 2026.3 and Gradle 9.9.2 from the workspace instead of fixed machine paths.
-- Trigger classification, procedure coverage and migration report match the current implementation.
 
 ### Fixes
 Fixed 2 bug(s).
@@ -148,7 +146,6 @@ Fixed 2 bug(s).
 
 ### Changes
 - `FEATURE-PARITY.md` records full element parity with the Fabric 26.3 generator and documents the special entity implementation.
-- The migration report no longer lists boats as unsupported and records the limits of the vanilla boat model approach.
 
 ## 1.0.7.89-beta
 
@@ -160,30 +157,16 @@ Fixed 2 bug(s).
 
 ### Changes
 - Plant generation biome restrictions accept biome tags as well as biome keys, matching the feature element.
-- Key binds are documented as the new element type, with the added limitations recorded in the migration report.
 
 ### Fixes
 - Plants with restricted biomes failed to compile because the plant template used `BiomeSelectors.byKeys`, which does not exist in the Fabric biome API.
 - The enchanting power block field was silently ignored.
 - The plant biome selector did not support biome tags.
 
-## 1.0.6.88-beta
-
-### Changes
-- Changelog and migration report text contains no private local workspace, machine path or personal folder. Validation entries refer only to a test workspace.
-- The migration report describes the portable Gradle wrapper and the repository layout without machine-specific paths.
-- The delivery specification uses placeholders (`<project root>`, `<user home>`) instead of machine-specific absolute paths.
-
 ## 1.0.5.86-beta
 
 ### Changes
 - Generated workspaces use the standard portable Gradle distribution URL (`https://services.gradle.org/distributions/gradle-9.8.0-bin.zip`) instead of a local absolute path. Offline development should pre-seed the Gradle wrapper cache instead of editing generated workspace files.
-- The repository Gradle cache contains a pre-seeded wrapper distribution for the standard URL, so wrapper-based builds can run offline from this repository.
-
-## 1.0.4.85-beta
-
-### Changes
-- The generated workspace Gradle wrapper file marks its hardcoded local distribution path as non-portable and documents how to restore the standard Gradle distribution URL. This only affects plugin development workspaces, not generated mod workspaces.
 
 ## 1.0.3.84-beta
 
@@ -191,7 +174,7 @@ Fixed 2 bug(s).
 - Tools that stay in the crafting grid when crafting are generated again: the item points its vanilla crafting remainder at itself through a small generated accessor interface and a mixin that allows writing the final remainder field.
 
 ### Changes
-- The damage on crafting checkbox is hidden for tools, because Fabric 1.21.1 makes the crafting remainder component based and the damage variant is not implemented; the migration report documents the limitation.
+- The damage on crafting checkbox is hidden for tools, because Fabric 1.21.1 makes the crafting remainder component based and the damage variant is not implemented.
 
 ## 1.0.2.83-beta
 
@@ -237,7 +220,7 @@ Fixed 2 bug(s).
 #### Triggers
 - 62 of 65 triggers generated through Fabric events, mixins and the cancellable trigger bus.
 - Cancellable events: crop growth, sapling growth, dimension travel, critical hit, block break, block place, item pickup and related triggers.
-- The remaining three triggers (`entity_grief`, `block_multiplace`, `village_siege`) are explicitly unsupported and documented in `MIGRATION-REPORT.md`.
+- The remaining three triggers (`entity_grief`, `block_multiplace`, `village_siege`) are explicitly unsupported.
 
 ### Changes
-- All NeoForge specific code was replaced with Fabric equivalents; the migration report lists architecture decisions, verified behaviour and known limitations.
+- All NeoForge specific code was replaced with Fabric equivalents.

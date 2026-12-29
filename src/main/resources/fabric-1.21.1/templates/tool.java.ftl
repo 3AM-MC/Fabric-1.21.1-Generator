@@ -322,7 +322,7 @@ public class ${name}Item extends FishingRodItem {
 </#macro>
 
 <#macro commonMethods>
-	<#-- Fabric 1.21.1 makes the crafting remainder component based and final, so stay in grid and damage on crafting are not generated, see MIGRATION-REPORT.md -->
+	<#-- Fabric 1.21.1 makes the crafting remainder component based and final, so stay in grid and damage on crafting are not generated -->
 
 	<@addSpecialInformation data.specialInformation, "item." + modid + "." + registryname/>
 

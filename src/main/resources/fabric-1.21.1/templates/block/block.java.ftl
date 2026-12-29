@@ -224,7 +224,7 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 				super(WoodType.OAK, <@blockProperties/>);
 			<#elseif data.blockBase == "FlowerPot">
 				super(${mappedBlockToBlock(data.pottedPlant)}, <@blockProperties/>);
-				<#-- Registering the potted variant in the vanilla flower pot content map has no public API in 1.21.1, see MIGRATION-REPORT.md -->
+				<#-- Registering the potted variant in the vanilla flower pot content map has no public API in 1.21.1 -->
 			<#elseif data.isSign()>
 				super(${JavaModName}WoodTypes.${REGISTRYNAME}_WOOD_TYPE, <@blockProperties/>);
 			<#else>
@@ -318,11 +318,11 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	<@addSpecialInformation data.specialInformation, "block." + modid + "." + registryname, true/>
 
 	<#if data.displayFluidOverlay>
-	<#-- The fluid overlay block hook is a NeoForge block patch, see MIGRATION-REPORT.md -->
+	<#-- The fluid overlay block hook is a NeoForge block patch -->
 	</#if>
 
 	<#if data.beaconColorModifier?has_content>
-	<#-- The beacon color block hook is a NeoForge block patch, see MIGRATION-REPORT.md -->
+	<#-- The beacon color block hook is a NeoForge block patch -->
 	</#if>
 
 	<#-- Connected sides skip all faces touching the same block, which only renders correctly on full cube geometry -->
@@ -551,19 +551,19 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	</#if>
 
 	<#if data.aiPathNodeType != "DEFAULT">
-	<#-- The AI path node type block hook is a NeoForge block patch, see MIGRATION-REPORT.md -->
+	<#-- The AI path node type block hook is a NeoForge block patch -->
 	</#if>
 
 	<#if data.plantsGrowOn>
-	<#-- Plant sustainability has no vanilla or Fabric block hook in 1.21.1, see MIGRATION-REPORT.md -->
+	<#-- Plant sustainability has no vanilla or Fabric block hook in 1.21.1 -->
 	</#if>
 
 	<#if data.canRedstoneConnect>
-	<#-- Redstone connection control is a NeoForge block patch and is not available on Fabric, see MIGRATION-REPORT.md -->
+	<#-- Redstone connection control is a NeoForge block patch and is not available on Fabric -->
 	</#if>
 
 	<#if hasProcedure(data.additionalHarvestCondition)>
-	<#-- An additional harvest condition has no vanilla block hook in 1.21.1, see MIGRATION-REPORT.md -->
+	<#-- An additional harvest condition has no vanilla block hook in 1.21.1 -->
 	</#if>
 
 	<@onBlockAdded data.onBlockAdded, hasProcedure(data.onTickUpdate) && data.shouldScheduleTick(), data.tickRate/>

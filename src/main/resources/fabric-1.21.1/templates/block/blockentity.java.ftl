@@ -67,11 +67,11 @@ public class ${name}BlockEntity extends RandomizableContainerBlockEntity impleme
 		</#if>
 
 		<#if data.hasEnergyStorage>
-		<#-- Energy storage is not available on Fabric in this phase, see MIGRATION-REPORT.md -->
+		<#-- Energy storage is not available on Fabric in this phase -->
 		</#if>
 
 		<#if data.isFluidTank>
-		<#-- Fluid tanks are not available on Fabric in this phase, see MIGRATION-REPORT.md -->
+		<#-- Fluid tanks are not available on Fabric in this phase -->
 		</#if>
 	}
 

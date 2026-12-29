@@ -137,7 +137,7 @@ These items are feasible but need a mixin, an access widener entry or additional
   recipes are rejected by vanilla and are emitted as a marker comment instead.
 - **Dimension timelines and skyboxes.** These are 1.21.11 dimension features with no 1.21.1 equivalent.
 - **Three unsupported triggers.** `entity_grief`, `block_multiplace` and `village_siege` have no stable Fabric
-  or vanilla hook; they are documented in the migration report and their procedures are not generated.
+  or vanilla hook, and their procedures are not generated.
 
 ## Intentional Replacements (Not Gaps)
 

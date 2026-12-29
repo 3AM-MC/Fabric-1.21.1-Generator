@@ -90,7 +90,7 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern</#i
 		);
 	}
 
-	<#-- Custom Java item models use the Fabric item renderer registry in a later phase, see MIGRATION-REPORT.md -->
+	<#-- Custom Java item models use the Fabric item renderer registry in a later phase -->
 
 	<#if data.hasBannerPatterns()> <#-- Workaround to allow both music disc and patterns info in description -->
 	@Override public MutableComponent getDisplayName() {
@@ -120,7 +120,7 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern</#i
 		<#if data.recipeRemainder?? && !data.recipeRemainder.isEmpty()>
 			<#-- The recipe remainder is declared on the item properties as craftRemainder -->
 		<#else>
-			<#-- Vanilla 1.21.1 has no stack aware crafting remainder hook, see MIGRATION-REPORT.md -->
+			<#-- Vanilla 1.21.1 has no stack aware crafting remainder hook -->
 		</#if>
 	</#if>
 

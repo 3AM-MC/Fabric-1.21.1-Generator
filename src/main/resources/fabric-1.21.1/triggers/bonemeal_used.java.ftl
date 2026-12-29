@@ -1,6 +1,6 @@
 <#include "procedures.java.ftl">
 /* Fabric 1.21.1 approximation: bone meal use is derived from the block interaction callback and from the
-   BonemealableBlock check, because Fabric has no dedicated bone meal event. See MIGRATION-REPORT.md. */
+   BonemealableBlock check, because Fabric has no dedicated bone meal event. */
 public class ${name}Procedure {
 
 	static {

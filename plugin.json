@@ -2,6 +2,7 @@
   "id": "generator-fabric-1.21.1",
   "weight": 10,
   "supportedversions": [2026003],
+  "license": "This project is licensed under the custom LicenseRef-3AML-1.0 license, which is not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this work or any derivative work in any way.",
   "info": {
     "name": "Minecraft Fabric 1.21.1 Generator",
     "version": "${pluginVersion}",
