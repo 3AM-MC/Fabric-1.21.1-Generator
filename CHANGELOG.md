@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.3-1.2.1.1850
+
+### Fixes
+Fixed 1 bug(s).
+- Mods generated for Minecraft 1.21.1 failed to load on Java 21 runtimes with an unsupported class file version error.
+
 ## 2026.3-1.2.0.1849
 
 ### Changes
