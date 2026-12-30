@@ -1,5 +1,5 @@
 name: Fabric for @minecraft (@buildfileversion)
-status: experimental
+status: stable
 buildfileversion: 0.116.19
 subversion: 1
 

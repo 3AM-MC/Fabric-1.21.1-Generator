@@ -4,6 +4,8 @@ An MCreator generator plugin that produces Fabric 1.21.1 mod projects. The gener
 derived from the NeoForge 1.21.1 set, with every loader-specific construct replaced by a Fabric or
 vanilla equivalent. The plugin contains generator definitions only; it ships no Java runtime code.
 
+The `2026.3` release branch is marked as stable for MCreator 2026.3.
+
 ## Compatibility
 
 | Component | Version |
