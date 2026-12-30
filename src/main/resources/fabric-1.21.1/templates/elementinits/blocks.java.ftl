@@ -9,6 +9,7 @@ package ${package}.init;
 
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.function.Supplier;
 
@@ -48,6 +49,15 @@ public class ${JavaModName}Blocks {
 		<#if block.enchantPowerBonus gt 1>
 		${JavaModName}EnchantmentPower.register(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()}, ${block.enchantPowerBonus?int});
 		</#if>
+		<#if block.isSign()>
+			<#if block.blockBase?has_content && block.blockBase == "HangingSign">
+		BlockEntityType.HANGING_SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()});
+		BlockEntityType.HANGING_SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
+			<#else>
+		BlockEntityType.SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()});
+		BlockEntityType.SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
+			</#if>
+		</#if>
 		</#if>
 		</#if>
 		</#list>
@@ -66,4 +76,3 @@ public class ${JavaModName}Blocks {
 }
 </@javacompress>
 <#-- @formatter:on -->
-
