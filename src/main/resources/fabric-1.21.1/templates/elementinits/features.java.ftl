@@ -2,17 +2,19 @@
 <#assign hasStructureFeatureClass = w.getElementsOfType("feature")?filter(e -> e.getMetadata("has_nbt_structure")??)?size != 0>
 
 <#macro makeBiomeSelector biomesList>
-	<#if biomesList?has_content>
+	<#assign biomes = w.filterBrokenReferences(biomesList)>
+	<#if biomes?has_content>
 		context -> {
-			<#list biomesList as restrictionBiome>
-				<#if restrictionBiome.getUnmappedValue().startsWith("#")>
-					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(1)?replace('mod:', modid + ':')}")))) return true;
-				<#elseif restrictionBiome.getUnmappedValue().startsWith("TAG:")>
-					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome.getUnmappedValue()?substring(4)?replace('mod:', modid + ':')}")))) return true;
-				<#elseif restrictionBiome.getUnmappedValue().startsWith("CUSTOM:")>
-					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${w.getWorkspace().getModElementByName(restrictionBiome.getUnmappedValue()?substring(7)).getRegistryName()}")))) return true;
+			<#list biomes as restrictionBiome>
+				<#assign biomeValue = restrictionBiome.getUnmappedValue()>
+				<#if biomeValue.startsWith("#")>
+					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${biomeValue?substring(1)?replace('mod:', modid + ':')}")))) return true;
+				<#elseif biomeValue.startsWith("TAG:")>
+					if (context.hasTag(TagKey.create(Registries.BIOME, ResourceLocation.parse("${biomeValue?substring(4)?replace('mod:', modid + ':')}")))) return true;
+				<#elseif biomeValue.startsWith("CUSTOM:")>
+					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${w.getWorkspace().getModElementByName(biomeValue?substring(7)).getRegistryName()}")))) return true;
 				<#else>
-					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.parse("${generator.map(restrictionBiome.getUnmappedValue(), "biomes")}")))) return true;
+					if (context.getBiomeKey().equals(ResourceKey.create(Registries.BIOME, ResourceLocation.parse("${generator.map(biomeValue, "biomes")}")))) return true;
 				</#if>
 			</#list>
 			return false;
@@ -49,17 +51,17 @@ public class ${JavaModName}Features {
 	public static void load() {
 		<#list w.getElementsOfType("feature") as featureElement>
 			<#assign feature = featureElement.getGeneratableElement()>
-			<#if featureElement.getMetadata("has_nbt_structure")??>
-				<#if feature.hasPlacedFeature() || true>
-					BiomeModifications.addFeature(
-						<@makeBiomeSelector feature.restrictionBiomes/>,
-						GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case},
-						ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${featureElement.getRegistryName()}"))
-					);
-				</#if>
-			<#else>
-				register("${featureElement.getRegistryName()}", new ${featureElement.getName()}Feature()<#if feature.hasPlacedFeature()>,
-					${featureElement.getName()}Feature.GENERATE_BIOMES, GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case}</#if>);
+			<#-- The configured feature JSON refers to the element's own feature class only when a generation condition is set -->
+			<#if feature.hasGenerationConditions()>
+				register("${featureElement.getRegistryName()}", new ${featureElement.getName()}Feature());
+			</#if>
+			<#-- Only place the feature when the element generates a placed feature JSON -->
+			<#if feature.hasPlacedFeature()>
+				BiomeModifications.addFeature(
+					<@makeBiomeSelector feature.restrictionBiomes/>,
+					GenerationStep.Decoration.${generator.map(feature.generationStep, "generationsteps")?upper_case},
+					ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${featureElement.getRegistryName()}"))
+				);
 			</#if>
 		</#list>
 

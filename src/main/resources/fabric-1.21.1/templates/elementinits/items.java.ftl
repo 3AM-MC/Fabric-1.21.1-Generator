@@ -7,6 +7,9 @@
 
 package ${package}.init;
 
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.SignItem;
+
 import java.util.function.Supplier;
 
 <@javacompress>
@@ -82,7 +85,6 @@ new Item.Properties()
 </#macro>
 </@javacompress>
 <#-- @formatter:on -->
-
 
 
 

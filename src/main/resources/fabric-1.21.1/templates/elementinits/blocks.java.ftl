@@ -10,7 +10,13 @@ package ${package}.init;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+<#if blocks?filter(e -> e.getModElement().getTypeString() == "block" && e.isSign())?size != 0>
+import ${package}.mixin.BlockEntityTypeAccessor;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+</#if>
 import java.util.function.Supplier;
 
 <@javacompress>
@@ -51,11 +57,9 @@ public class ${JavaModName}Blocks {
 		</#if>
 		<#if block.isSign()>
 			<#if block.blockBase?has_content && block.blockBase == "HangingSign">
-		BlockEntityType.HANGING_SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()});
-		BlockEntityType.HANGING_SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
+		addSupportedBlocks(BlockEntityType.HANGING_SIGN, ${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()}, ${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
 			<#else>
-		BlockEntityType.SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()});
-		BlockEntityType.SIGN.addSupportedBlock(${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
+		addSupportedBlocks(BlockEntityType.SIGN, ${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()}, ${JavaModName}Blocks.${block.getWallRegistryNameUpper()});
 			</#if>
 		</#if>
 		</#if>
@@ -70,6 +74,19 @@ public class ${JavaModName}Blocks {
 	// Start of user code block custom blocks
 	// End of user code block custom blocks
 
+<#if blocks?filter(e -> e.getModElement().getTypeString() == "block" && e.isSign())?size != 0>
+	/**
+	 * Adds the given blocks to the supported blocks of a block entity type. The vanilla block entity type
+	 * stores its supported blocks in an immutable set, so the set is copied and replaced.
+	 */
+	private static void addSupportedBlocks(BlockEntityType<?> type, Block... blocks) {
+		BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) type;
+		Set<Block> validBlocks = new HashSet<>(accessor.getValidBlocks());
+		validBlocks.addAll(Arrays.asList(blocks));
+		accessor.setValidBlocks(validBlocks);
+	}
+
+</#if>
 	private static Block register(String name, Supplier<Block> supplier) {
 		return Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, name), supplier.get());
 	}

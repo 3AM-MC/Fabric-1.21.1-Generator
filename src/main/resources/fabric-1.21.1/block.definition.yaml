@@ -557,6 +557,9 @@ global_templates:
   - template: elementinits/woodtypes.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameWoodTypes.java"
     condition: "${blocks?filter(e -> e.isSign())?size != 0}"
+  - template: mixin/blockentitytypeaccessor.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/mixin/BlockEntityTypeAccessor.java"
+    condition: "${blocks?filter(e -> e.getModElement().getTypeString() == 'block' && e.isSign())?size != 0}"
 
 block_base_properties:
   Stairs: [ facing, half, shape, waterlogged ]
