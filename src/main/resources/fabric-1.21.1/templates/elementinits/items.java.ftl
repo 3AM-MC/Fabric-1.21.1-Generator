@@ -13,7 +13,16 @@ import java.util.function.Supplier;
 public class ${JavaModName}Items {
 
 	<#list items as item>
-	<#if item.getModElement().getTypeString() == "block" || item.getModElement().getTypeString() == "plant">
+		<#if item.getModElement().getTypeString() == "block" && item.isSign()>
+		<#if item.blockBase?has_content && item.blockBase == "HangingSign">
+	public static final Item ${item.getModElement().getRegistryNameUpper()} = register("${item.getModElement().getRegistryName()}",
+			() -> new HangingSignItem(${JavaModName}Blocks.${item.getModElement().getRegistryNameUpper()}, ${JavaModName}Blocks.${item.getWallRegistryNameUpper()}, <#if item.hasCustomItemProperties()><@blockItemProperties item/><#else>new Item.Properties().stacksTo(16)</#if>));
+		<#else>
+	public static final Item ${item.getModElement().getRegistryNameUpper()} = register("${item.getModElement().getRegistryName()}",
+			() -> new SignItem(<#if item.hasCustomItemProperties()><@blockItemProperties item/><#else>new Item.Properties().stacksTo(16)</#if>, ${JavaModName}Blocks.${item.getModElement().getRegistryNameUpper()}, ${JavaModName}Blocks.${item.getWallRegistryNameUpper()}));
+		</#if>
+	<#elseif item.getModElement().getTypeString() == "block" || item.getModElement().getTypeString() == "plant">
+
 	public static final Item ${item.getModElement().getRegistryNameUpper()} = block(${JavaModName}Blocks.${item.getModElement().getRegistryNameUpper()}<#if item.hasCustomItemProperties()>, <@blockItemProperties item/></#if>);
 	<#elseif item.getModElement().getTypeString() == "item">
 	public static final Item ${item.getModElement().getRegistryNameUpper()} = register("${item.getModElement().getRegistryName()}", ${item.getModElement().getName()}Item::new);
