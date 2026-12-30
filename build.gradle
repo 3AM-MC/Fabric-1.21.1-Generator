@@ -43,6 +43,7 @@ compileJava {
 tasks.register('buildPlugin', Zip) {
     group = 'build'
     description = 'Packages the generator plugin archive expected by MCreator.'
+    inputs.property('pluginVersion', project.version.toString())
     archiveFileName = 'generator-fabric-1.21.1.zip'
     destinationDirectory = layout.buildDirectory.dir('dist')
     from('plugin.json') {

@@ -76,11 +76,59 @@ surfaced instead of a silent mirror substitution.
 - `PROCEDURE-COVERAGE.md` lists procedure template support.
 - `TRIGGER-CLASSIFICATION.md` lists trigger transport and the triggers without a Fabric callback.
 
-## License
+## License and copyright
 
 This project is licensed under the custom LicenseRef-3AML-1.0 license, which is not an OSI-approved open source license. Anthropic PBC, its related companies and organizations, and Anthropic's large language models are strictly prohibited from using this work or any derivative work in any way.
 
 See the `LICENSE` file at the repository root for the full license text.
+
+Licensing is tracked per file:
+
+- Except for the Gradle wrapper scripts noted below, files without a GNU General Public License notice
+  are licensed under LicenseRef-3AML-1.0. This includes templates that were modified for this project
+  and files changed by merged contributor pull requests; the inherited GPL notice is removed from
+  those files.
+- The templates listed below were not modified since the initial import and keep their original
+  GPL-3.0-or-later notice at the top of the file. They remain under GPL-3.0-or-later, with the
+  original copyright notices and, where present, the MCreator template additional permission.
+- The Gradle wrapper scripts keep their own Apache-2.0 notice.
+
+### Templates retaining GPL-3.0-or-later
+
+Paths are relative to `src/main/resources/fabric-1.21.1/templates/`.
+
+GPL-3.0-or-later with the MCreator template additional permission:
+
+- `dimension/blockportal.java.ftl`
+- `dimension/portalshape.java.ftl`
+- `dimension/portaltrigger.java.ftl`
+- `feature/structure_feature_configuration.java.ftl`
+- `livingentity/livingentity_projectile.java.ftl`
+- `livingentity/livingentity_renderer.java.ftl`
+- `overlay.java.ftl`
+- `particle.java.ftl`
+- `plant/plantblockentity.java.ftl`
+- `procedure.java.ftl`
+- `projectile/projectile.java.ftl`
+- `projectile/projectile_renderer.java.ftl`
+
+GPL-3.0-or-later from Fabric-Generator-MCreator:
+
+- `biome/tree_fruits_decorator.java.ftl`
+- `biome/tree_leave_decorator.java.ftl`
+- `biome/tree_trunk_decorator.java.ftl`
+- `dimension/dimension.java.ftl`
+- `elementinits/fluids.java.ftl`
+- `elementinits/menus.java.ftl`
+- `elementinits/screens.java.ftl`
+- `feature/feature.java.ftl`
+- `feature/structure_feature.java.ftl`
+- `fluid/fluidblock.java.ftl`
+- `gui/gui_msg_menustate.java.ftl`
+- `gui/gui_msg_slider.java.ftl`
+- `gui/gui_msg_slot.java.ftl`
+
+### Provenance
 
 The generator definitions are based on the official
 [Fabric-Generator-MCreator](https://github.com/Goldorion/Fabric-Generator-MCreator) project and the MCreator
