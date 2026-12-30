@@ -4,9 +4,9 @@
 
 ### Fixes
 Fixed 3 bug(s).
-- Standing signs, wall signs, hanging signs and wall hanging signs now belong to the vanilla sign block entity types, so placed signs can store and edit their text.
-- Sign and hanging sign items are generated as sign items that place the correct standing and wall blocks, with a default stack size of 16 when no custom item properties are set.
-- Custom features and structure features now follow their configured feature, placed feature and generation condition settings, and their restriction biome keys and tags resolve to the intended biomes.
+- Custom signs could not store or edit their text after being placed.
+- Sign items could not place wall signs, and hanging sign items could not be placed on ceilings.
+- Features restricted to custom biomes could not generate.
 
 ## 2026.3-1.1.13.1761-beta
 
