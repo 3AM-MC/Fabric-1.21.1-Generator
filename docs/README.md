@@ -15,7 +15,7 @@ The `2026.3` release branch is marked as stable for MCreator 2026.3.
 | Fabric Loader | 0.20.1 |
 | Fabric API | 0.116.19+1.21.1 |
 | Fabric Loom | 1.19-SNAPSHOT |
-| Generated mod bytecode | Java 25 |
+| Generated mod bytecode | Java 21 |
 | Plugin project toolchain | Java 25 |
 
 ## Installation
