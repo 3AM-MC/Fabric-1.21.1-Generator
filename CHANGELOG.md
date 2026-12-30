@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.3-1.2.0.1849
+
+### Changes
+- The generator is now marked as stable for the MCreator 2026.3 branch.
+
 ## 2026.3-1.1.16.1848-beta
 
 ### Fixes
